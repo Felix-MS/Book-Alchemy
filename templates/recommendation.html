@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}AI Book Recommendation - Book Alchemy{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h2 class="mb-0">✨ AI Book Alchemist</h2>
+                <p class="mb-0 opacity-75">Transmuting your library into your next adventure</p>
+            </div>
+            <div class="card-body p-5">
+                {% if not recommendation %}
+                <div class="text-center py-5">
+                    <div class="display-1 mb-4">📚</div>
+                    <h3>Your library is empty!</h3>
+                    <p class="text-muted">I need some data to perform my alchemy. Add a few books first.</p>
+                    <a href="{{ url_for('add_book') }}" class="btn btn-primary btn-lg mt-3">Add My First Book</a>
+                </div>
+                {% else %}
+                <div class="mb-5">
+                    <h4 class="text-muted mb-3 small text-uppercase fw-bold">Analyzing your Library:</h4>
+                    <div class="bg-light p-3 rounded" style="max-height: 150px; overflow-y: auto;">
+                        <ul class="list-unstyled mb-0 small">
+                            {% for b in my_books %}
+                            <li><i class="bi bi-check2-circle text-success me-2"></i>{{ b }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mb-5">
+                    <div class="badge bg-success mb-3 p-2 px-3 rounded-pill">{{ recommendation.match_score }}% Match Found</div>
+                    <h3 class="display-5 text-primary">{{ recommendation.title }}</h3>
+                    <h4 class="text-muted">by {{ recommendation.author }}</h4>
+                </div>
+
+                <div class="bg-light p-4 rounded-3 border-start border-primary border-4 mb-4">
+                    <h5 class="fw-bold"><span class="me-2">💡</span>Why you'll love it:</h5>
+                    <p class="mb-0 italic lead">{{ recommendation.reason }}</p>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('recommend') }}" class="btn btn-primary btn-lg">Get Another Suggestion</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">Back to Library</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

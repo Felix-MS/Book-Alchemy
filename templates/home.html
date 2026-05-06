@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - Book Alchemy{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="display-5">Library Catalog</h2>
+        <p class="text-muted">Explore our collection of mystical and mundane works.</p>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for book in books %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="card-title text-primary"><a href="{{ url_for('book_detail', book_id=book.id) }}" class="text-decoration-none">{{ book.title }}</a></h5>
+                    {% if book.rating %}
+                    <span class="badge bg-warning text-dark h-100">⭐ {{ book.rating }}</span>
+                    {% endif %}
+                </div>
+                <h6 class="card-subtitle mb-2 text-muted">by <a href="{{ url_for('author_detail', author_id=book.author.id) }}" class="text-muted">{{ book.author.name }}</a></h6>
+                <hr>
+                <p class="card-text">
+                    <strong>Published:</strong> {{ book.publication_year }}<br>
+                    <strong>ISBN:</strong> <span class="book-isbn">{{ book.isbn }}</span>
+                </p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 pb-3 d-flex justify-content-between align-items-center">
+                <small class="text-muted italic">Added to records</small>
+                <form action="{{ url_for('delete_author', author_id=book.author.id) }}" method="POST" onsubmit="return confirm('Delete this author and ALL their books?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete Author</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            No books found in the library. Start by <a href="{{ url_for('add_author') }}">adding an author</a> and then <a href="{{ url_for('add_book') }}">a book</a>.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

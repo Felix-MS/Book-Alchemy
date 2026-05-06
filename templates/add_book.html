@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Book - Book Alchemy{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="mb-4">Add New Book</h2>
+            <form action="{{ url_for('add_book') }}" method="POST">
+                <div class="mb-3">
+                    <label for="isbn" class="form-label">ISBN:</label>
+                    <input type="text" class="form-control" id="isbn" name="isbn" required placeholder="e.g. 978-3-16-148410-0">
+                </div>
+
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <input type="text" class="form-control" id="title" name="title" required placeholder="e.g. The Alchemist">
+                </div>
+
+                <div class="mb-3">
+                    <label for="publication_year" class="form-label">Publication Year:</label>
+                    <input type="number" class="form-control" id="publication_year" name="publication_year" required placeholder="e.g. 1988">
+                </div>
+
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Rating (1-10):</label>
+                    <input type="number" class="form-control" id="rating" name="rating" min="1" max="10" placeholder="Optional rating">
+                </div>
+
+                <div class="mb-4">
+                    <label for="author_id" class="form-label">Author:</label>
+                    <select class="form-select" id="author_id" name="author_id" required>
+                        <option value="" selected disabled>Select an author...</option>
+                        {% for author in authors %}
+                            <option value="{{ author.id }}">{{ author.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">Add Book</button>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
